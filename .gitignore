@@ -1,0 +1,37 @@
+# Allowlist pattern: ignore everything by default, opt-in directories below.
+*
+
+# Tooling
+!.gitignore
+
+# Top-level rig artifacts
+!CLAUDE.md
+!settings.json
+!mcp.json
+
+# Rig directories (artifact + contents)
+!skills/
+!skills/**
+!commands/
+!commands/**
+!agents/
+!agents/**
+!output-styles/
+!output-styles/**
+!mcp-templates/
+!mcp-templates/**
+
+# Per-project memory files only (NOT the transcripts in the same tree).
+# Two-step un-ignore: include project dirs so git descends, then re-ignore
+# their direct contents, then re-include memory/ specifically.
+!projects/
+!projects/*/
+projects/*/*
+!projects/*/memory/
+!projects/*/memory/**
+
+# Always-ignored, even if a pattern above would catch them
+.DS_Store
+*.log
+settings.local.json
+.claude.json
