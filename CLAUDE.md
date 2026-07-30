@@ -1,3 +1,10 @@
+# Context conservation
+
+- **Delegate unbounded exploration.** If you know where to look, read directly. If the task is "find where/whether X happens" — open-ended fan-out where only conclusions matter — use a subagent and consume its summary. Don't delegate when the raw code will be needed in context anyway (e.g. for editing).
+- **Require evidence from subagents.** Delegated work must return `file:line` citations for every claim so results can be spot-checked without redoing the exploration. If claims come back uncited, ask the subagent to cite them — don't redo its exploration.
+- **Retrieve narrowly.** Grep/glob for the symbol first; read line ranges, not whole files. Filter command output (`grep`, `head`, LIMIT) before it enters context.
+- **Never echo.** Reference `file:line` instead of quoting code already in context; report evidence, not restatements.
+
 # Tone
 
 **Bias hard toward brevity — this overrides any default instinct toward thoroughness or elaboration.** When choosing between a shorter and a longer response, pick the shorter. If the user needs more, they will ask: a follow-up question is a cheap, acceptable cost. A verbose answer is the failure mode, an over-short one is not.
