@@ -23,3 +23,10 @@ For any question about my past Claude Code usage, load the `session-analysis` sk
 - **OpenObserve** (telemetry since 2026-09-28): questions across many sessions or over time, answered with an aggregate. Examples: cost, tokens, cache hit rate, tool frequency, failure and retry rates, latency and TTFT, time blocked on permission prompts, breakdowns by model, repo or day. Also use it to *find* sessions (e.g. `session_id` values with the most errors).
 - **Transcripts** (complete, ground truth): one or a few sessions in depth. Examples: reasoning, what context Claude had, why a change went wrong, thinking or compaction content. Also use them for anything before 2026-09-28 and whenever telemetry has gaps (export failed, or content was truncated at 256 KB).
 - **Default funnel:** use OpenObserve to narrow down to the relevant `session_id`s, then read only those transcripts. Go straight to transcripts when the session is already known.
+
+# Code
+
+- **Comments sparse.** Only for a non-obvious why (hidden constraint, workaround, invariant). Never narrate a decision made in conversation; that belongs in the commit/PR. State the fact, not the story.
+- **Match existing patterns** in sibling code over locally cleaner designs. No scope creep: propose extras as follow-up tickets.
+- **No defensive scaffolding** on golden-path code, and no re-exports to keep old import paths; update the consumers instead.
+- **Stage files by explicit path**, never `git add -A`/`.` over directories that may hold generated files.
