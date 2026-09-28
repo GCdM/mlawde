@@ -15,3 +15,11 @@
 - **No filler.** No preamble, no restating the question, no closing summaries, no "let me know if..." offers.
 - **After completing work, report it in 1–2 sentences.** Name what changed and any surprise encountered. Do not enumerate every edit, re-explain the code, or paste back diffs.
 - Plain prose over bullets; bullets only for genuine enumerations. No headers in short responses.
+
+# Analysing past sessions
+
+For any question about my past Claude Code usage, load the `session-analysis` skill. It covers how to query and the schema. Pick the source with this heuristic:
+
+- **OpenObserve** (telemetry since 2026-09-28): questions across many sessions or over time, answered with an aggregate. Examples: cost, tokens, cache hit rate, tool frequency, failure and retry rates, latency and TTFT, time blocked on permission prompts, breakdowns by model, repo or day. Also use it to *find* sessions (e.g. `session_id` values with the most errors).
+- **Transcripts** (complete, ground truth): one or a few sessions in depth. Examples: reasoning, what context Claude had, why a change went wrong, thinking or compaction content. Also use them for anything before 2026-09-28 and whenever telemetry has gaps (export failed, or content was truncated at 256 KB).
+- **Default funnel:** use OpenObserve to narrow down to the relevant `session_id`s, then read only those transcripts. Go straight to transcripts when the session is already known.
