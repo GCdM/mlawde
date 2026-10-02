@@ -24,5 +24,5 @@ Discover new fields with `SELECT * FROM <stream> LIMIT 1`, and list streams with
 
 ## Transcripts
 - Live: `~/.claude/projects/<cwd-slug>/<session_id>.jsonl`, pruned after `cleanupPeriodDays`.
-- Archive (append-only, complete history): `~/.local/share/cc-telemetry/transcripts/projects/`. `history.jsonl` there holds every prompt I've typed.
+- Frozen snapshot from 2026-09-28 (no longer updated): `~/.local/share/cc-telemetry/transcripts/`. Use it only for sessions deleted from the live tree.
 - Read with `jq`/`grep` over narrow line ranges. Never cat a whole transcript.
