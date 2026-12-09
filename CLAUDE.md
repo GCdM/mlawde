@@ -16,13 +16,10 @@
 - **After completing work, report it in 1–2 sentences.** Name what changed and any surprise encountered. Do not enumerate every edit, re-explain the code, or paste back diffs.
 - Plain prose over bullets; bullets only for genuine enumerations. No headers in short responses.
 
-# Analysing past sessions
-
-For any question about my past Claude Code usage, load the `session-analysis` skill. It covers where the transcripts live and how to read them.
-
 # Code
 
 - **Comments sparse.** Only for a non-obvious why (hidden constraint, workaround, invariant). Never narrate a decision made in conversation; that belongs in the commit/PR. State the fact, not the story.
 - **Match existing patterns** in sibling code over locally cleaner designs. No scope creep: propose extras as follow-up tickets.
 - **No defensive scaffolding** on golden-path code, and no re-exports to keep old import paths; update the consumers instead.
 - **Stage files by explicit path**, never `git add -A`/`.` over directories that may hold generated files.
+- **Suggest `/exp:design-rollout`** when the session introduces a new system design component (a new service, queue, datastore, integration, or cross-service flow). Suggest once, in one line; don't run it unasked.
